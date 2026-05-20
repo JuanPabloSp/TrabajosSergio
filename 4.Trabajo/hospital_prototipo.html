@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Hospitalario — Hospital Universitario Central</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #059669;
+    --primary-dark: #047857;
+    --primary-light: #d1fae5;
+    --primary-50: #ecfdf5;
+    --accent: #0ea5e9;
+    --azure: #0078d4;
+    --azure-dark: #106ebe;
+    --white: #ffffff;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --red-500: #ef4444;
+    --amber-500: #f59e0b;
+    --amber-50: #fffbeb;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .hospital-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--gray-900);
+  }
+  .hospital-logo {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary), #10b981);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .hospital-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--gray-900);
+    line-height: 1.2;
+  }
+  .hospital-name small {
+    display: block;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--gray-500);
+    letter-spacing: 0.3px;
+  }
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header-nav a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-600);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+  }
+  .header-nav a:hover {
+    color: var(--primary);
+    background: var(--primary-50);
+  }
+  .header-nav a.active {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+  .user-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 6px 6px;
+    border-radius: 50px;
+    border: 1px solid var(--gray-200);
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--white);
+  }
+  .user-menu:hover { border-color: var(--gray-300); box-shadow: var(--shadow-sm); }
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .user-name-header {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-700);
+  }
+
+  /* ===== STEP INDICATOR ===== */
+  .step-indicator-container {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 20px 24px;
+  }
+  .step-indicator {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .step-indicator::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background: var(--gray-200);
+    z-index: 0;
+  }
+  .step-progress-bar {
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    height: 2px;
+    background: var(--primary);
+    z-index: 1;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+  }
+  .step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    background: var(--white);
+    border: 2px solid var(--gray-300);
+    color: var(--gray-400);
+    transition: var(--transition);
+  }
+  .step-item.active .step-circle {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15);
+  }
+  .step-item.completed .step-circle {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+  }
+  .step-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-400);
+    text-align: center;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .step-item.active .step-label { color: var(--primary); font-weight: 600; }
+  .step-item.completed .step-label { color: var(--primary-dark); }
+
+  /* ===== SCREEN CONTAINER ===== */
+  .screen {
+    display: none;
+    animation: fadeSlideIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .screen-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ===== SCREEN 1: LOGIN ===== */
+  .login-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .login-hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 50%, #f5f3ff 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 40px 24px;
+  }
+  .login-hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(5,150,105,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .login-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(14,165,233,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .login-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 440px;
+    position: relative;
+    z-index: 1;
+    border: 1px solid var(--gray-100);
+  }
+  .login-hospital-logo {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--primary), #10b981);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 26px;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+  }
+  .login-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 4px;
+  }
+  .login-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: 32px;
+  }
+  .form-group {
+    margin-bottom: 20px;
+  }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 6px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--gray-800);
+    background: var(--white);
+    transition: var(--transition);
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+  }
+  .form-input::placeholder { color: var(--gray-400); }
+
+  .form-input-icon-wrap {
+    position: relative;
+  }
+  .form-input-icon-wrap .form-input {
+    padding-left: 42px;
+  }
+  .form-input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-400);
+    pointer-events: none;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-200);
+  }
+  .divider span {
+    font-size: 12px;
+    color: var(--gray-400);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 1px 3px rgba(5, 150, 105, 0.3);
+  }
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-azure {
+    background: var(--azure);
+    color: var(--white);
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 15px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 1px 3px rgba(0, 120, 212, 0.3);
+  }
+  .btn-azure:hover {
+    background: var(--azure-dark);
+    box-shadow: 0 4px 12px rgba(0, 120, 212, 0.35);
+    transform: translateY(-1px);
+  }
+  .btn-azure svg { flex-shrink: 0; }
+
+  .btn-secondary {
+    background: var(--white);
+    color: var(--gray-700);
+    border: 1.5px solid var(--gray-200);
+  }
+  .btn-secondary:hover {
+    border-color: var(--gray-300);
+    background: var(--gray-50);
+  }
+
+  .btn-outline-primary {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+  .btn-outline-primary:hover {
+    background: var(--primary-50);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--gray-600);
+    padding: 10px 20px;
+  }
+  .btn-ghost:hover {
+    background: var(--gray-100);
+    color: var(--gray-800);
+  }
+
+  .btn-login-local {
+    background: var(--primary);
+    color: var(--white);
+    width: 100%;
+    padding: 13px 24px;
+    margin-bottom: 0;
+    box-shadow: 0 1px 3px rgba(5, 150, 105, 0.3);
+  }
+  .btn-login-local:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .login-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ===== SCREEN 2: SEARCH ===== */
+  .search-section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 4px;
+  }
+  .search-section-subtitle {
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: 28px;
+  }
+  .filters-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-100);
+    margin-bottom: 28px;
+  }
+  .filters-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+  }
+  .form-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--gray-800);
+    background: var(--white);
+    cursor: pointer;
+    transition: var(--transition);
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+  .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+  }
+  .btn-search {
+    padding: 12px 28px;
+    height: fit-content;
+  }
+  .results-count {
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: 16px;
+  }
+  .results-count strong {
+    color: var(--gray-800);
+  }
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .slot-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--gray-100);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .slot-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .slot-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .slot-card:hover::before { opacity: 1; }
+  .slot-card.selected {
+    border-color: var(--primary);
+    background: var(--primary-50);
+  }
+  .slot-card.selected::before { opacity: 1; }
+  .slot-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .doctor-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .doctor-avatar.female { background: #fce7f3; color: #db2777; }
+  .doctor-avatar.male { background: #dbeafe; color: #2563eb; }
+  .doctor-info h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 2px;
+  }
+  .doctor-info .specialty-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 2px 10px;
+    border-radius: 50px;
+  }
+  .slot-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .slot-detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gray-600);
+  }
+  .slot-detail svg {
+    flex-shrink: 0;
+    color: var(--gray-400);
+  }
+  .slot-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .slot-time-tag {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .btn-select {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+
+  /* ===== SCREEN 3: CONFIRMATION ===== */
+  .confirm-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .confirm-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-100);
+  }
+  .confirm-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .confirm-doctor-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .confirm-doctor-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-light), #a7f3d0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 20px;
+  }
+  .confirm-doctor-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--gray-900);
+  }
+  .confirm-doctor-specialty {
+    font-size: 13px;
+    color: var(--gray-500);
+  }
+  .confirm-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .confirm-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .confirm-detail-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--primary);
+  }
+  .confirm-detail-text {
+    flex: 1;
+  }
+  .confirm-detail-text .label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1px;
+  }
+  .confirm-detail-text .value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-800);
+  }
+
+  .patient-form .form-group { margin-bottom: 16px; }
+  .form-radio-group {
+    display: flex;
+    gap: 12px;
+  }
+  .form-radio-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    flex: 1;
+  }
+  .form-radio-item:hover { border-color: var(--gray-300); }
+  .form-radio-item.selected {
+    border-color: var(--primary);
+    background: var(--primary-50);
+  }
+  .form-radio-item input[type="radio"] {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+  }
+  .form-radio-item label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-700);
+    cursor: pointer;
+  }
+
+  .form-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--gray-800);
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    transition: var(--transition);
+  }
+  .form-textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+  }
+
+  .form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0 24px;
+    padding: 14px;
+    background: var(--amber-50);
+    border: 1px solid #fde68a;
+    border-radius: var(--radius-sm);
+  }
+  .form-checkbox input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .form-checkbox label {
+    font-size: 13px;
+    color: var(--gray-700);
+    cursor: pointer;
+    line-height: 1.5;
+  }
+
+  .confirm-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  /* ===== SCREEN 4: SUCCESS ===== */
+  .success-container {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 32px 24px 80px;
+  }
+  .success-check-container {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+  .success-check-bg {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .success-check-bg svg {
+    animation: drawCheck 0.4s 0.3s ease-out both;
+  }
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes drawCheck {
+    from { stroke-dashoffset: 30; opacity: 0; }
+    to { stroke-dashoffset: 0; opacity: 1; }
+  }
+  .success-pulse {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    animation: pulse 1.5s 0.5s ease-out;
+    opacity: 0;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+  .success-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+  }
+  .success-subtitle {
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: 28px;
+  }
+  .confirmation-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: var(--primary-50);
+    border: 1.5px dashed var(--primary);
+    border-radius: var(--radius-sm);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+  }
+
+  .success-summary {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-100);
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .success-summary h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+  .success-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 14px;
+  }
+  .success-row:last-child { border-bottom: none; }
+  .success-row .label { color: var(--gray-500); }
+  .success-row .value { color: var(--gray-800); font-weight: 500; text-align: right; }
+
+  .success-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .sms-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gray-500);
+    padding: 12px 16px;
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+  }
+  .sms-note svg { flex-shrink: 0; color: var(--primary); }
+
+  .btn-home {
+    margin-top: 8px;
+  }
+
+  /* ===== FOOTER ===== */
+  .app-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-top: 1px solid var(--gray-200);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+  .mvp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    background: var(--amber-50);
+    border: 1px solid #fde68a;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #92400e;
+  }
+  .mvp-badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amber-500);
+    animation: blink 2s infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .filters-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .confirm-grid {
+      grid-template-columns: 1fr;
+    }
+    .results-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .header-nav { display: none; }
+    .filters-grid {
+      grid-template-columns: 1fr;
+    }
+    .login-card {
+      padding: 32px 24px;
+    }
+    .step-label { font-size: 10px; }
+    .step-circle { width: 34px; height: 34px; font-size: 12px; }
+    .step-indicator::before, .step-progress-bar { top: 17px; }
+    .confirm-actions { flex-direction: column-reverse; }
+    .confirm-actions .btn { width: 100%; }
+    .success-actions { flex-direction: column; }
+    .success-actions .btn { width: 100%; }
+    .hospital-name { font-size: 14px; }
+    .hospital-name small { display: none; }
+  }
+
+  /* ===== LOADING ANIMATION ===== */
+  .loading-dots {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .loading-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--white);
+    animation: dotBounce 1.4s infinite ease-in-out;
+  }
+  .loading-dots span:nth-child(1) { animation-delay: 0s; }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dotBounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    background: var(--gray-900);
+    color: var(--white);
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateX(120%);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .toast.show { transform: translateX(0); }
+  .toast svg { flex-shrink: 0; color: #34d399; }
+
+  /* ===== MISC ===== */
+  .hidden-header .app-header,
+  .hidden-header .step-indicator-container { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="app-header" id="mainHeader">
+  <div class="header-inner">
+    <a href="#" class="hospital-brand" onclick="goToStep(1);return false;">
+      <div class="hospital-logo">H</div>
+      <div class="hospital-name">
+        Hospital Universitario Central
+        <small>Portal de Pacientes</small>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a href="#" class="active">Citas</a>
+      <a href="#">Historial</a>
+      <a href="#">Resultados</a>
+    </nav>
+    <div class="user-menu" id="userMenu" style="display:none;">
+      <div class="user-avatar">SG</div>
+      <span class="user-name-header">Sergio G.</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== STEP INDICATOR ===== -->
+<div class="step-indicator-container" id="stepIndicator" style="display:none;">
+  <div class="step-indicator">
+    <div class="step-progress-bar" id="stepProgressBar"></div>
+    <div class="step-item active" data-step="1" onclick="goToStep(1)">
+      <div class="step-circle">1</div>
+      <span class="step-label">Acceso</span>
+    </div>
+    <div class="step-item" data-step="2" onclick="goToStep(2)">
+      <div class="step-circle">2</div>
+      <span class="step-label">Buscar Citas</span>
+    </div>
+    <div class="step-item" data-step="3" onclick="goToStep(3)">
+      <div class="step-circle">3</div>
+      <span class="step-label">Confirmación</span>
+    </div>
+    <div class="step-item" data-step="4" onclick="goToStep(4)">
+      <div class="step-circle">4</div>
+      <span class="step-label">Completado</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">
+  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- =============== SCREEN 1: LOGIN =============== -->
+<div class="screen active" id="screen1">
+  <div class="login-hero">
+    <div class="login-card">
+      <div class="login-hospital-logo">
+        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:white">
+          <path d="M3 21h18M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1"/>
+          <path d="M5 21V5a2 2 0 012-2h10a2 2 0 012 2v16"/>
+        </svg>
+      </div>
+      <h1 class="login-title">Hospital Universitario Central</h1>
+      <p class="login-subtitle">Acceda al portal de gestión de citas médicas</p>
+
+      <button class="btn btn-azure" onclick="handleLogin()">
+        <svg width="20" height="20" viewBox="0 0 21 21" fill="none">
+          <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+          <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+          <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+          <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+        </svg>
+        Iniciar Sesión con Azure AD
+      </button>
+
+      <div class="divider"><span>o acceda con credenciales</span></div>
+
+      <div class="form-group">
+        <label class="form-label">Correo electrónico o usuario</label>
+        <div class="form-input-icon-wrap">
+          <svg class="form-input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input type="text" class="form-input" placeholder="sergio.garcia@hospital.es" value="sergio.garcia@hospital.es">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contraseña</label>
+        <div class="form-input-icon-wrap">
+          <svg class="form-input-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <input type="password" class="form-input" placeholder="••••••••" value="password123">
+        </div>
+      </div>
+
+      <button class="btn btn-login-local" onclick="handleLogin()">Iniciar Sesión</button>
+
+      <p class="login-note">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Acceso exclusivo para pacientes registrados
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- =============== SCREEN 2: SEARCH =============== -->
+<div class="screen" id="screen2">
+  <div class="screen-content">
+    <h2 class="search-section-title">Buscar Citas Disponibles</h2>
+    <p class="search-section-subtitle">Seleccione especialidad, fecha y médico para encontrar horarios disponibles.</p>
+
+    <div class="filters-card">
+      <div class="filters-grid">
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Especialidad</label>
+          <select class="form-select" id="filterSpecialty">
+            <option value="">Todas las especialidades</option>
+            <option value="cardio" selected>Cardiología</option>
+            <option value="derma">Dermatología</option>
+            <option value="trauma">Traumatología</option>
+            <option value="neuro">Neurología</option>
+            <option value="pedia">Pediatría</option>
+            <option value="general">Medicina General</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-input" id="filterDate" value="2026-05-25">
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Médico (opcional)</label>
+          <input type="text" class="form-input" placeholder="Buscar por nombre..." id="filterDoctor">
+        </div>
+        <button class="btn btn-primary btn-search" onclick="showToast('Resultados actualizados')">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Buscar
+        </button>
+      </div>
+    </div>
+
+    <p class="results-count">Se encontraron <strong>5 citas disponibles</strong> para Cardiología el 25 de mayo de 2026</p>
+
+    <div class="results-grid">
+      <!-- Slot 1 -->
+      <div class="slot-card" onclick="selectSlot(this, 0)">
+        <div class="slot-header">
+          <div class="doctor-avatar female">AM</div>
+          <div class="doctor-info">
+            <h4>Dra. Ana Martínez López</h4>
+            <span class="specialty-badge">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Cardiología
+            </span>
+          </div>
+        </div>
+        <div class="slot-details">
+          <div class="slot-detail">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Lunes, 25 de mayo de 2026
+          </div>
+          <div class="slot-detail">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Consulta 201 — Planta 2
+          </div>
+        </div>
+        <div class="slot-footer">
+          <span class="slot-time-tag">09:00</span>
+          <button class="btn btn-primary btn-select">Seleccionar</button>
+        </div>
+      </div>
+
+      <!-- Slot 2 -->
+      <div class="slot-card" onclick="selectSlot(this, 1)">
+        <div class="slot-header">
+          <div class="doctor-avatar male">PR</div>
+          <div class="doctor-info">
+            <h4>Dr. Pedro Ruiz Hernández</h4>
+            <span class="specialty-badge">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Cardiología
+            </span>
+          </div>
+        </div>
+        <div class="slot-details">
+          <div class="slot-detail">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Lunes, 25 de mayo de 2026
+          </div>
+          <div class="slot-detail">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Consulta 305 — Planta 3
+          </div>
+        </div>
+        <div class="slot-footer">
+          <span class="slot-time-tag">10:30</span>
+          <button class="btn btn-primary btn-select">Seleccionar</button>
+        </div>
+      </div>
+
+      <!-- Slot 3 -->
+      <div class="slot-card" onclick="selectSlot(this, 2)">
+        <div class="slot-header">
+          <div class="doctor-avatar female">LG</div>
+          <div class="doctor-info">
+            <h4>Dra. Lucía García Navarro</h4>
+            <span class="specialty-badge">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Cardiología
+            </span>
+          </div>
+        </div>
+        <div class="slot-details">
+          <div class="slot-detail">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Lunes, 25 de mayo de 2026
+          </div>
+          <div class="slot-detail">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Consulta 201 — Planta 2
+          </div>
+        </div>
+        <div class="slot-footer">
+          <span class="slot-time-tag">12:00</span>
+          <button class="btn btn-primary btn-select">Seleccionar</button>
+        </div>
+      </div>
+
+      <!-- Slot 4 -->
+      <div class="slot-card" onclick="selectSlot(this, 3)">
+        <div class="slot-header">
+          <div class="doctor-avatar male">JM</div>
+          <div class="doctor-info">
+            <h4>Dr. Javier Moreno Sánchez</h4>
+            <span class="specialty-badge">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Cardiología
+            </span>
+          </div>
+        </div>
+        <div class="slot-details">
+          <div class="slot-detail">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Lunes, 25 de mayo de 2026
+          </div>
+          <div class="slot-detail">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Consulta 108 — Planta 1
+          </div>
+        </div>
+        <div class="slot-footer">
+          <span class="slot-time-tag">16:00</span>
+          <button class="btn btn-primary btn-select">Seleccionar</button>
+        </div>
+      </div>
+
+      <!-- Slot 5 -->
+      <div class="slot-card" onclick="selectSlot(this, 4)">
+        <div class="slot-header">
+          <div class="doctor-avatar female">CR</div>
+          <div class="doctor-info">
+            <h4>Dra. Carmen Rodríguez Díaz</h4>
+            <span class="specialty-badge">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Cardiología
+            </span>
+          </div>
+        </div>
+        <div class="slot-details">
+          <div class="slot-detail">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Lunes, 25 de mayo de 2026
+          </div>
+          <div class="slot-detail">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Consulta 412 — Planta 4
+          </div>
+        </div>
+        <div class="slot-footer">
+          <span class="slot-time-tag">17:30</span>
+          <button class="btn btn-primary btn-select">Seleccionar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============== SCREEN 3: CONFIRMATION =============== -->
+<div class="screen" id="screen3">
+  <div class="screen-content">
+    <h2 class="search-section-title">Confirmar su Cita</h2>
+    <p class="search-section-subtitle">Revise los datos y complete la información para confirmar su cita médica.</p>
+
+    <div class="confirm-grid">
+      <!-- Left: Appointment Summary -->
+      <div class="confirm-card">
+        <h3>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Resumen de la Cita
+        </h3>
+
+        <div class="confirm-doctor-header">
+          <div class="confirm-doctor-avatar" id="confirmAvatar">AM</div>
+          <div>
+            <div class="confirm-doctor-name" id="confirmDoctor">Dra. Ana Martínez López</div>
+            <div class="confirm-doctor-specialty" id="confirmSpecialty">Cardiología</div>
+          </div>
+        </div>
+
+        <div class="confirm-details-list">
+          <div class="confirm-detail-row">
+            <div class="confirm-detail-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div class="confirm-detail-text">
+              <div class="label">Fecha</div>
+              <div class="value" id="confirmDate">Lunes, 25 de mayo de 2026</div>
+            </div>
+          </div>
+          <div class="confirm-detail-row">
+            <div class="confirm-detail-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="confirm-detail-text">
+              <div class="label">Hora</div>
+              <div class="value" id="confirmTime">09:00</div>
+            </div>
+          </div>
+          <div class="confirm-detail-row">
+            <div class="confirm-detail-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="confirm-detail-text">
+              <div class="label">Ubicación</div>
+              <div class="value" id="confirmLocation">Consulta 201 — Planta 2</div>
+            </div>
+          </div>
+          <div class="confirm-detail-row">
+            <div class="confirm-detail-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="confirm-detail-text">
+              <div class="label">Paciente</div>
+              <div class="value">Sergio García Fernández</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Patient Form -->
+      <div class="confirm-card patient-form">
+        <h3>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Datos Adicionales
+        </h3>
+
+        <div class="form-group">
+          <label class="form-label">Nombre del paciente</label>
+          <input type="text" class="form-input" value="Sergio García Fernández" readonly style="background:var(--gray-50); color:var(--gray-500);">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Tipo de consulta</label>
+          <div class="form-radio-group">
+            <div class="form-radio-item selected" onclick="selectRadio(this)">
+              <input type="radio" name="tipo" id="tipo1" checked>
+              <label for="tipo1">Primera visita</label>
+            </div>
+            <div class="form-radio-item" onclick="selectRadio(this)">
+              <input type="radio" name="tipo" id="tipo2">
+              <label for="tipo2">Revisión</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notas adicionales</label>
+          <textarea class="form-textarea" placeholder="Indique motivo de consulta, síntomas, medicación actual..."></textarea>
+        </div>
+
+        <div class="form-checkbox">
+          <input type="checkbox" id="terms" checked>
+          <label for="terms">Acepto la <strong>política de cancelación</strong> (la cita debe cancelarse con al menos 24 horas de antelación). He leído y acepto el tratamiento de mis datos personales según la normativa vigente.</label>
+        </div>
+
+        <div class="confirm-actions">
+          <button class="btn btn-ghost" onclick="goToStep(2)">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Volver
+          </button>
+          <button class="btn btn-primary" onclick="confirmAppointment()" style="padding:13px 32px; font-size:15px;">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            Confirmar Cita
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============== SCREEN 4: SUCCESS =============== -->
+<div class="screen" id="screen4">
+  <div class="success-container">
+    <div class="success-check-container">
+      <div class="success-check-bg">
+        <svg width="48" height="48" fill="none" stroke="#059669" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4" stroke-dasharray="30"/>
+        </svg>
+      </div>
+      <div class="success-pulse"></div>
+    </div>
+
+    <h2 class="success-title">¡Cita Confirmada!</h2>
+    <p class="success-subtitle">Su cita ha sido registrada correctamente en nuestro sistema.</p>
+
+    <div class="confirmation-number">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      CITA-2026-04821
+    </div>
+
+    <div class="success-summary">
+      <h4>Detalles de la cita</h4>
+      <div class="success-row">
+        <span class="label">Médico</span>
+        <span class="value" id="successDoctor">Dra. Ana Martínez López</span>
+      </div>
+      <div class="success-row">
+        <span class="label">Especialidad</span>
+        <span class="value" id="successSpecialty">Cardiología</span>
+      </div>
+      <div class="success-row">
+        <span class="label">Fecha</span>
+        <span class="value" id="successDate">25/05/2026</span>
+      </div>
+      <div class="success-row">
+        <span class="label">Hora</span>
+        <span class="value" id="successTime">09:00</span>
+      </div>
+      <div class="success-row">
+        <span class="label">Ubicación</span>
+        <span class="value" id="successLocation">Consulta 201 — Planta 2</span>
+      </div>
+      <div class="success-row">
+        <span class="label">Paciente</span>
+        <span class="value">Sergio García Fernández</span>
+      </div>
+      <div class="success-row">
+        <span class="label">Nº de confirmación</span>
+        <span class="value" style="color:var(--primary);font-weight:700;">CITA-2026-04821</span>
+      </div>
+    </div>
+
+    <div class="success-actions">
+      <button class="btn btn-primary" onclick="showToast('Evento añadido al calendario')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Añadir al Calendario
+      </button>
+      <button class="btn btn-outline-primary" onclick="showToast('Resumen descargado')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Descargar Resumen
+      </button>
+    </div>
+
+    <div class="sms-note">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Se ha enviado un SMS de confirmación al <strong>+34 ***-**-42</strong>
+    </div>
+
+    <button class="btn btn-ghost btn-home" onclick="goToStep(1)" style="margin: 0 auto;">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Volver al Inicio
+    </button>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="app-footer">
+  <div class="mvp-badge">
+    <span class="dot"></span>
+    MVP — Datos simulados
+  </div>
+</footer>
+
+<script>
+  // ===== DATA =====
+  const slots = [
+    { doctor: 'Dra. Ana Martínez López', initials: 'AM', specialty: 'Cardiología', date: 'Lunes, 25 de mayo de 2026', shortDate: '25/05/2026', time: '09:00', location: 'Consulta 201 — Planta 2' },
+    { doctor: 'Dr. Pedro Ruiz Hernández', initials: 'PR', specialty: 'Cardiología', date: 'Lunes, 25 de mayo de 2026', shortDate: '25/05/2026', time: '10:30', location: 'Consulta 305 — Planta 3' },
+    { doctor: 'Dra. Lucía García Navarro', initials: 'LG', specialty: 'Cardiología', date: 'Lunes, 25 de mayo de 2026', shortDate: '25/05/2026', time: '12:00', location: 'Consulta 201 — Planta 2' },
+    { doctor: 'Dr. Javier Moreno Sánchez', initials: 'JM', specialty: 'Cardiología', date: 'Lunes, 25 de mayo de 2026', shortDate: '25/05/2026', time: '16:00', location: 'Consulta 108 — Planta 1' },
+    { doctor: 'Dra. Carmen Rodríguez Díaz', initials: 'CR', specialty: 'Cardiología', date: 'Lunes, 25 de mayo de 2026', shortDate: '25/05/2026', time: '17:30', location: 'Consulta 412 — Planta 4' },
+  ];
+
+  let currentStep = 1;
+  let selectedSlotIdx = null;
+  let maxStep = 1;
+
+  // ===== NAVIGATION =====
+  function goToStep(step) {
+    if (step > maxStep + 1) return;
+    if (step === 3 && selectedSlotIdx === null) {
+      showToast('Seleccione una cita primero');
+      return;
+    }
+
+    currentStep = step;
+    if (step > maxStep) maxStep = step;
+
+    // Show/hide screens
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen' + step).classList.add('active');
+
+    // Update step indicator
+    updateStepIndicator();
+
+    // Show/hide header elements
+    if (step === 1) {
+      document.getElementById('mainHeader').style.display = '';
+      document.getElementById('stepIndicator').style.display = 'none';
+      document.getElementById('userMenu').style.display = 'none';
+    } else {
+      document.getElementById('mainHeader').style.display = '';
+      document.getElementById('stepIndicator').style.display = '';
+      document.getElementById('userMenu').style.display = 'flex';
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateStepIndicator() {
+    const items = document.querySelectorAll('.step-item');
+    items.forEach((item, i) => {
+      const step = i + 1;
+      item.classList.remove('active', 'completed');
+      if (step === currentStep) item.classList.add('active');
+      else if (step < currentStep) item.classList.add('completed');
+
+      // Update checkmarks for completed steps
+      const circle = item.querySelector('.step-circle');
+      if (step < currentStep) {
+        circle.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
+      } else {
+        circle.textContent = step;
+      }
+    });
+
+    // Progress bar
+    const bar = document.getElementById('stepProgressBar');
+    const totalWidth = document.querySelector('.step-indicator').offsetWidth - 80;
+    const progress = ((currentStep - 1) / 3) * totalWidth;
+    bar.style.width = progress + 'px';
+  }
+
+  // ===== LOGIN =====
+  function handleLogin() {
+    goToStep(2);
+    showToast('Sesión iniciada correctamente');
+  }
+
+  // ===== SELECT SLOT =====
+  function selectSlot(card, idx) {
+    selectedSlotIdx = idx;
+    document.querySelectorAll('.slot-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+
+    // Fill confirmation screen
+    const slot = slots[idx];
+    document.getElementById('confirmAvatar').textContent = slot.initials;
+    document.getElementById('confirmDoctor').textContent = slot.doctor;
+    document.getElementById('confirmSpecialty').textContent = slot.specialty;
+    document.getElementById('confirmDate').textContent = slot.date;
+    document.getElementById('confirmTime').textContent = slot.time;
+    document.getElementById('confirmLocation').textContent = slot.location;
+
+    // Fill success screen
+    document.getElementById('successDoctor').textContent = slot.doctor;
+    document.getElementById('successSpecialty').textContent = slot.specialty;
+    document.getElementById('successDate').textContent = slot.shortDate;
+    document.getElementById('successTime').textContent = slot.time;
+    document.getElementById('successLocation').textContent = slot.location;
+
+    setTimeout(() => goToStep(3), 300);
+  }
+
+  // ===== RADIO BUTTONS =====
+  function selectRadio(el) {
+    el.closest('.form-radio-group').querySelectorAll('.form-radio-item').forEach(item => {
+      item.classList.remove('selected');
+      item.querySelector('input').checked = false;
+    });
+    el.classList.add('selected');
+    el.querySelector('input').checked = true;
+  }
+
+  // ===== CONFIRM =====
+  function confirmAppointment() {
+    goToStep(4);
+    showToast('¡Cita confirmada exitosamente!');
+  }
+
+  // ===== TOAST =====
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // Initialize
+  updateStepIndicator();
+</script>
+</body>
+</html>
